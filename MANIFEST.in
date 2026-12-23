@@ -1,0 +1,6 @@
+include README.md
+include pyproject.toml
+include setup.py
+recursive-include ascend_matmul_lut/data *
+recursive-include csrc *
+recursive-include tests *

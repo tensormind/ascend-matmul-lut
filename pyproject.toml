@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=64", "wheel", "pybind11>=2.11"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ascend-matmul-lut"
+version = "0.1.0"
+description = "Static tiling lookup-table runtime for Ascend BF16 MatMul (drop-in torch.matmul patch)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "DiffSBDD tiling study"}]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: Linux",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.package-data]
+ascend_matmul_lut = ["data/*.json", "data/*.o"]

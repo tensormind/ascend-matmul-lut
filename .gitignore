@@ -4,3 +4,7 @@ build/
 dist/*.whl
 *.egg-info/
 ascend_matmul_lut/_C*.so
+offline/stage2/tilings1200.json
+offline/stage2/val2/
+offline/stage2/profile_batches/
+offline/stage2/*.log

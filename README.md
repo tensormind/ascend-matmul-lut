@@ -82,8 +82,27 @@ ascend_matmul_lut/
 │   └── data/
 │       ├── tiling_lookup.json         # 39 条静态 tiling 表
 │       └── matmul_probe_linked.o      # 已编译链接的 AscendC 设备核
+├── offline/
+│   ├── README.md              # Stage-2 离线决策流程说明
+│   └── stage2/
+│       ├── select_and_gen.py  # 新形状候选 Tiling 生成（48 组/形状）
+│       ├── common2.py         # Tiling 构造 / 合法性约束 / baseline
+│       ├── train_stage2.py    # 特征构造 + LightGBM 训练与决策
+│       ├── model_lambdarank.txt / model_regression.txt
+│       ├── shapes1200.json / timing1200.json
+│       └── STAGE2_REPORT.md
 └── tests/test_patch.py        # NPU 正确性 / 命中回退 / 性能冒烟测试
 ```
+
+## 离线决策（Stage 2）
+
+仓库的 `offline/stage2/` 保存了运行时 LUT 上游的离线决策流程：
+
+1. `select_and_gen.py` 中的 `gen_candidates()` 为新形状生成 48 组合法候选 Tiling；
+2. `train_stage2.py` 提取特征并用 `model_lambdarank.txt` / `model_regression.txt` 对候选打分、选择 Top-1（支持 baseline 安全回退）；
+3. 选定配置经 Stage-3 验证后写入 `ascend_matmul_lut/data/tiling_lookup.json`。
+
+详见 [offline/README.md](offline/README.md)。
 
 ## 测试
 
